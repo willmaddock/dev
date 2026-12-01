@@ -215,4 +215,4 @@ Feel free to fork and remix! If you'd like to contribute:
 
 If this project sparks joy or inspiration, star the repo or drop a note. Let's build cool things! 🚀
 
-© 2025 William Maddock
+© 2025–2027 William Maddock

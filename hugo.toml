@@ -1,6 +1,7 @@
 baseURL = "https://willmaddock.github.io/dev/"
 languageCode = "en-us"
 title = "William Maddock"
+copyright = "© 2025–2027 William Maddock"
 theme = "PaperMod"
 
 [params]
@@ -27,6 +28,7 @@ safari_pinned_tab = "safari-pinned-tab.svg"
 [params.profileMode]
 enabled = true
 title = "William Maddock"
+copyright = "© 2025–2027 William Maddock"
 subtitle = "Software Engineer | Full-Stack, Cloud & AI Applications"
 imageUrl = "img/cu2.webp"
 imageWidth = 150
