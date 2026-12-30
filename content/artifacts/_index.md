@@ -9,3 +9,5 @@ Self-contained interactive pieces I build to explain something clearly: charts y
 **New:** [Career Quest — Interactive Resume](career-quest/) lets visitors explore software projects, skills, education, credentials and complete career history in one accessible experience.
 
 **New:** [CUCII Prompt Studio — Creator Guide](prompt-studio-creator-guide/) offers Easy, Medium, and Advanced paths for learning Prompt Studio, testing a conversation, and building a custom interactive menu.
+
+**New:** [Two Clocks, One Breath](two-clocks/): download the Python behind the video, or run it in your browser.

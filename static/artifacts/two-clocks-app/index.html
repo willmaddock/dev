@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two Clocks, One Breath: run the code</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<style>
+:root{--kw:#8a2bb5;--st:#1a7a36;--num:#a84b00;--com:#687386;--def:#1d5fd0;--bg:#fff;--fg:#17202e;--mut:#55627a;--line:#cfd6e4;--a:#1d5fd0;--b:#a84b00;--code:#f4f6fa}
+:root.dark{--kw:#d7a1ff;--st:#9bdc8a;--num:#ffab5e;--com:#8a95ab;--def:#7fb0ff;--bg:#1d1e20;--fg:#e8ecf4;--mut:#a3aec2;--line:#3b4252;--a:#7fb0ff;--b:#ffab5e;--code:#14161a}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--a)}.clocks{display:flex;flex-wrap:wrap;gap:32px}.clocks b{display:block;font-size:2.6rem;font-variant-numeric:tabular-nums}
+.btn,select,button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--code);color:var(--fg);text-decoration:none;cursor:pointer}
+button:disabled{opacity:.5}.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#ed,#out{box-sizing:border-box;width:100%;overflow:auto;border-radius:10px;padding:14px 16px;font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre}
+#ed{height:420px;background:#282c34;color:#abb2bf}
+#out{min-height:120px;max-height:460px;background:#1b1f27;color:#d7dce5;border:1px solid #3b4252}
+.mut{color:var(--mut)}
+.CodeMirror{height:auto;background:#282c34;color:#abb2bf;border:1px solid #3b4252;border-radius:10px;font:13px/1.6 ui-monospace,"SF Mono",Menlo,monospace}
+.CodeMirror-scroll{min-height:200px;max-height:520px}.CodeMirror-lines{padding:12px 0}.CodeMirror pre.CodeMirror-line{padding:0 14px}
+.CodeMirror-gutters{background:#282c34;border-right:1px solid #3b4252}.CodeMirror-linenumber{color:#636d83;padding:0 8px}.CodeMirror-cursor{border-left:2px solid #528bff}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:#3e4451}
+.cm-s-default .cm-keyword{color:#c678dd}.cm-s-default .cm-operator{color:#56b6c2}.cm-s-default .cm-string,.cm-s-default .cm-string-2{color:#98c379}.cm-s-default .cm-number,.cm-s-default .cm-atom{color:#d19a66}.cm-s-default .cm-comment{color:#7f848e;font-style:italic}.cm-s-default .cm-def{color:#61afef}.cm-s-default .cm-builtin{color:#e5c07b}.cm-s-default .cm-variable,.cm-s-default .cm-variable-2,.cm-s-default .cm-property,.cm-s-default .cm-punctuation{color:#abb2bf}
+</style></head><body>
+<nav id="nav" class="row" aria-label="Site"><a class="btn" href="../">← All artifacts</a><a class="btn" href="../two-clocks/">About this artifact</a><a class="btn" href="../../">Portfolio home</a></nav>
+<script>if(window.self!==window.top)document.getElementById("nav").remove()</script>
+<div class="clocks"><div style="color:var(--a)"><b>13.79</b>billion years, standard ΛCDM</div><div style="color:var(--b)"><b>26.67</b>billion years, Gupta CCC+TL</div></div>
+<p>Two models give two ages. The Breath labels organize the comparison; the models supply the numbers.</p>
+<h2>Run it on your own computer</h2>
+<p><a class="btn" href="two-clocks-code.zip" download>Download the code (.zip)</a></p>
+<p>Unzip, open the folder in your IDE, then run <code>pip install -r requirements.txt</code> and <code>python source/obs_trace.py</code>.</p>
+<h2>Or run it here</h2>
+<p class="mut">Python runs in your browser. The first run downloads Python, NumPy and SciPy, so give it a minute. Edits stay on this page and reset on reload.</p>
+<div class="row"><select id="file" aria-label="File"></select><button id="run">Run obs_trace.py</button><button id="stop" disabled>Stop</button><button id="reset">Reset this file</button></div>
+<textarea id="ed" spellcheck="false" aria-label="Code"></textarea>
+<p id="status" role="status" class="mut"></p>
+<pre id="out" aria-label="Output">Output appears here.</pre>
+<p class="mut">Data provenance and covariance are not yet confirmed. 30.54 Gyr (after correction and refit) is a local calculation, not a measured or published age.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script>
+const files=["source/obs_trace.py","source/original/breath.py","source/original/standard.py","source/original/gupta.py","source/original/chronometers.csv","source/original/run.py","source/original/use_tool.py","source/original/check.py"];
+const $=id=>document.getElementById(id),orig={},cur={};let worker,shown=files[0],cm;
+const get=()=>cm?cm.getValue():$("ed").value,set=t=>{cm?cm.setValue(t):$("ed").value=t};
+const runnable=["source/obs_trace.py","source/original/run.py","source/original/use_tool.py","source/original/check.py"];
+const target=()=>runnable.includes(shown)?shown:files[0];
+function show(){set(cur[shown]);cm&&cm.setOption("mode",shown.endsWith(".py")?"python":null);$("run").textContent="Run "+target().split("/").pop()}
+const src=`importScripts("https://cdn.jsdelivr.net/pyodide/v0.28.3/full/pyodide.js");
+onmessage=async e=>{try{
+const py=await loadPyodide();await py.loadPackage(["numpy","scipy"]);
+for(const [p,t] of Object.entries(e.data.files)){py.FS.mkdirTree("/w/"+p.slice(0,p.lastIndexOf("/")));py.FS.writeFile("/w/"+p,t)}
+py.setStdout({batched:s=>postMessage({out:s})});py.setStderr({batched:s=>postMessage({out:s})});
+postMessage({status:"Running..."});
+py.runPython("import os,sys,runpy\\nos.chdir('/w/source/original')\\nsys.path.insert(0,os.getcwd())\\nrunpy.run_path('/w/"+e.data.target+"',run_name='__main__')");
+postMessage({done:"Finished."})}catch(x){postMessage({out:String(x),done:"Stopped with an error. See the output."})}}`;
+function end(msg){worker&&worker.terminate();worker=null;$("run").disabled=false;$("stop").disabled=true;$("status").textContent=msg}
+$("run").onclick=()=>{cur[shown]=get();$("out").textContent="";$("run").disabled=true;$("stop").disabled=false;$("status").textContent="Loading Python...";
+worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+worker.onmessage=({data:d})=>{if(d.out!==undefined)$("out").textContent+=d.out+"\n";if(d.status)$("status").textContent=d.status;if(d.done)end(d.done)};
+worker.onerror=()=>end("Could not load Python. Check your connection or use the download.");
+worker.postMessage({files:cur,target:target()})};
+$("stop").onclick=()=>end("Stopped.");
+$("file").onchange=()=>{cur[shown]=get();shown=$("file").value;show()};
+$("reset").onclick=()=>{cur[shown]=orig[shown];show()};
+$("run").disabled=true;
+Promise.all(files.map(async f=>{const r=await fetch("code/"+f);if(!r.ok)throw f;orig[f]=cur[f]=await r.text()}))
+.then(()=>{files.forEach(f=>$("file").add(new Option(f.split("/").pop(),f)));if(window.CodeMirror)cm=CodeMirror.fromTextArea($("ed"),{lineNumbers:true,indentUnit:4});show();$("run").disabled=false})
+.catch(()=>$("status").textContent="Could not load the code. Use the download above.");
+function theme(){let t;try{t=localStorage.getItem("pref-theme")}catch(e){}document.documentElement.classList.toggle("dark",t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches)}
+theme();addEventListener("storage",theme);setInterval(theme,1000);
+const size=()=>parent.postMessage({type:"artifact-height",height:document.body.offsetHeight+32},"*");new ResizeObserver(size).observe(document.body);
+</script></body></html>
