@@ -18,6 +18,21 @@ cover:
 
 The code behind *Two Clocks, One Breath* from Tales from the Rude Scientist. Download it for your own IDE, or run and edit it below.
 
+## Watch
+
+<iframe style="width:100%;aspect-ratio:16/9;border:0;margin-bottom:16px" src="https://www.youtube-nocookie.com/embed/wAqCSvmN11E" title="Two Clocks, One Breath video 1" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe style="width:100%;aspect-ratio:16/9;border:0;margin-bottom:16px" src="https://www.youtube-nocookie.com/embed/_rWeLgn19aI" title="Two Clocks, One Breath video 2" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+### Shorts
+
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+<iframe style="width:100%;max-width:260px;aspect-ratio:9/16;border:0" src="https://www.youtube-nocookie.com/embed/xr4L4t3ngnc" title="Two Clocks, One Breath Short 1" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe style="width:100%;max-width:260px;aspect-ratio:9/16;border:0" src="https://www.youtube-nocookie.com/embed/1jNP5LG_C-Y" title="Two Clocks, One Breath Short 2" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe style="width:100%;max-width:260px;aspect-ratio:9/16;border:0" src="https://www.youtube-nocookie.com/embed/asevEoSlo9Y" title="Two Clocks, One Breath Short 3" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+## Run the code
+
 {{< artifact src="artifacts/two-clocks-app/" title="Two Clocks, One Breath code runner" height="1300" >}}
 
 ## About this artifact
