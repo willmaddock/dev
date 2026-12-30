@@ -40,3 +40,5 @@ The code behind *Two Clocks, One Breath* from Tales from the Rude Scientist. Dow
 - **What it tests:** a standard model and Gupta's CCC+TL model against 32 observations.
 - **What it doesn't show:** the CUCII labels don't change any score, and this is not proof of either age.
 - **Sources:** [Planck 2018](https://arxiv.org/abs/1807.06209), [Gupta 2023](https://doi.org/10.1093/mnras/stad2032), [Lei et al. 2026](https://doi.org/10.1093/mnras/stag430), [Gupta 2026](https://doi.org/10.1093/mnras/stag1126).
+
+**Want to get in touch?** [Connect with me on LinkedIn](https://www.linkedin.com/in/willmaddockcs/).

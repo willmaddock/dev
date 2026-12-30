@@ -25,6 +25,8 @@ UseHugoToc: false
 
 This one-page résumé is my primary public résumé for **Software Engineer I, Junior Full-Stack Engineer, web application, cloud, and AI-facing application roles**.
 
+**Want to get in touch?** [Connect with me on LinkedIn](https://www.linkedin.com/in/willmaddockcs/). That is the best way to contact me.
+
 <p class="resume-actions">
   <a class="button-link" href="../resume-v2.pdf" target="_blank" rel="noopener noreferrer" download>Download the résumé (PDF)</a>
   <a class="button-link button-link--ghost" href="../resume-v2.pdf" target="_blank" rel="noopener noreferrer">Open in a new tab</a>

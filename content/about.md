@@ -81,3 +81,5 @@ I value inspectable systems, clear requirements, source-controlled changes, evid
 - <a href="../experience/">Experience</a>
 - <a href="../projects/">Projects</a>
 - <a href="../resume/">Résumé</a>
+
+**Want to get in touch?** [Connect with me on LinkedIn](https://www.linkedin.com/in/willmaddockcs/).

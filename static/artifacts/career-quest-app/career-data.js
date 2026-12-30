@@ -368,7 +368,6 @@ window.CAREER_DATA = {
     "github": "https://github.com/willmaddock",
     "linkedin": "https://www.linkedin.com/in/willmaddockcs",
     "resume": "../../resume-v2.pdf",
-    "master": "../../resume-master.pdf",
-    "email": "mailto:willzaeagle@gmail.com"
+    "master": "../../resume-master.pdf"
   }
 };

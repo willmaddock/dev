@@ -89,8 +89,8 @@ name = "github"
 url = "https://github.com/willmaddock/"
 
 [[params.socialIcons]]
-name = "email"
-url = "mailto:willzaeagle@gmail.com"
+name = "youtube"
+url = "https://www.youtube.com/@CosmicUniversalism"
 
 [menu]
 
